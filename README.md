@@ -6,7 +6,7 @@ Personal portfolio website for Edgar Soto.
 
 This repository contains my personal portfolio website, built with HTML, CSS, Git, GitHub, and GitHub Pages.
 
-The purpose of this site is to document my technical background, learning progress, projects, and career development as I build stronger skills in backend development, DevOps, cloud infrastructure, and platform engineering.
+The purpose of this site is to document my technical background, learning progress, projects, and career development as I build stronger skills in software development, particularly C#/.NET, backend development, databases, automation, and modern software engineering practices.
 
 ## Live Site
 
@@ -43,8 +43,9 @@ I am currently using this project to practice:
 
 Planned improvements include:
 
-* Better responsive layout for mobile devices
-* More detailed project case studies
-* Contact information or contact page
-* Custom domain setup
-* Additional backend, DevOps, and homelab-related projects
+* Add more detailed project case studies
+* Add additional software development projects
+* Add interactive functionality with JavaScript
+* Improve accessibility and overall user experience
+* Integrate GitHub projects into the portfolio
+* Add custom domain

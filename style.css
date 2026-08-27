@@ -223,6 +223,28 @@ footer a:hover {
     font-size: 0.9rem;
 }
 
+/* Project screenshots */
+
+.project-screenshot {
+    margin: 40px 0;
+}
+
+.project-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.project-screenshot figcaption {
+    margin-top: 12px;
+    color: #666;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
 /* Responsive styles */
 
 @media (max-width: 700px) {

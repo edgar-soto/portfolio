@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Project | Edgar Soto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="learning.html">Learning</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <section>
+            <h1>Personal Analytics &amp; Automation Platform</h1>
+
+            <p>
+                A personal data and automation platform that collects information
+                from multiple services, stores it in a SQL database, and visualizes
+                trends through Grafana dashboards.
+            </p>
+
+            <p>
+                I built this project to centralize data from services I regularly
+                use and automate the process of collecting, storing, and analyzing
+                that information.
+            </p>
+
+            <h2>Architecture</h2>
+
+            <figure class="project-diagram">
+                <img
+                    src="assets/images/personal-analytics-architecture.svg"
+                    alt="Architecture diagram showing Trello, WaniKani, Bunpro, and Google Sheets feeding C# and .NET data collection services, SQL Server, Grafana, and personal analytics dashboards"
+                >
+
+                <figcaption>
+                    High-level architecture of the Personal Analytics &amp;
+                    Automation Platform.
+                </figcaption>
+            </figure>
+
+            <h2>How It Works</h2>
+
+            <p>
+                Scheduled C#/.NET services retrieve information from multiple
+                external APIs and data sources. The collected data is processed
+                and stored in SQL Server, where it can be queried and analyzed
+                over time.
+            </p>
+
+            <p>
+                Grafana connects to SQL Server and uses custom T-SQL queries to
+                generate dashboards that visualize historical trends,
+                productivity information, and learning progress.
+            </p>
+
+            <h2>Technologies</h2>
+
+            <ul>
+                <li>C# / .NET</li>
+                <li>SQL Server</li>
+                <li>SQL / T-SQL</li>
+                <li>REST APIs</li>
+                <li>Grafana</li>
+                <li>Windows and Linux</li>
+                <li>Scheduled automation</li>
+                <li>Virtualized and self-hosted infrastructure</li>
+            </ul>
+
+            <h2>External Integrations</h2>
+
+            <ul>
+                <li>Trello</li>
+                <li>WaniKani</li>
+                <li>Bunpro</li>
+                <li>Google Sheets</li>
+            </ul>
+
+            <h2>Key Features</h2>
+
+            <ul>
+                <li>Automated collection of data from multiple external services.</li>
+                <li>Scheduled unattended execution of C# data collection services.</li>
+                <li>Centralized historical storage in SQL Server.</li>
+                <li>Custom T-SQL queries for analysis and reporting.</li>
+                <li>Grafana dashboards for trend and progress visualization.</li>
+                <li>Self-hosted deployment within a virtualized environment.</li>
+            </ul>
+
+            <h2>What I Learned</h2>
+
+            <ul>
+                <li>
+                    How to integrate multiple independent APIs into a centralized
+                    data platform.
+                </li>
+                <li>
+                    How to design applications that run automatically without
+                    manual interaction.
+                </li>
+                <li>
+                    How to structure and query historical data in SQL Server.
+                </li>
+                <li>
+                    How to create useful visualizations from database data using
+                    Grafana and T-SQL.
+                </li>
+                <li>
+                    How to troubleshoot problems across applications, APIs,
+                    databases, operating systems, and infrastructure.
+                </li>
+            </ul>
+
+            <h2>Privacy &amp; Public Documentation</h2>
+
+            <p>
+                The production version of this project contains personal data and
+                private API integrations, so the live system is intentionally not
+                exposed to the public internet. This case study uses sanitized
+                architecture documentation and will include non-sensitive examples
+                of the system where appropriate.
+            </p>
+
+            <h2>Future Improvements</h2>
+
+            <ul>
+                <li>Add sanitized screenshots and example dashboards.</li>
+                <li>Document selected implementation details and code samples.</li>
+                <li>
+                    Evaluate publishing a sanitized version of the source code.
+                </li>
+                <li>
+                    Explore modernizing parts of the platform using ASP.NET Core,
+                    Entity Framework Core, PostgreSQL, and Docker.
+                </li>
+            </ul>
+
+            <p>
+                <a href="projects.html">← Back to Projects</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Edgar Soto</p>
+        <p>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="learning.html">Learning</a>
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+</body>
+</html>

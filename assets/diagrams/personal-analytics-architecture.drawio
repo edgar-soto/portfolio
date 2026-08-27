@@ -1,0 +1,91 @@
+<mxfile host="65bd71144e">
+    <diagram id="personal-analytics-architecture" name="Page-1">
+        <mxGraphModel dx="1452" dy="1010" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="Personal Analytics &amp; Automation Platform" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=26;fontStyle=1;fontColor=#1F2937;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="40" width="600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="High-level architecture" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=14;fontColor=#6B7280;" parent="1" vertex="1">
+                    <mxGeometry x="665" y="82" width="270" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="trello" value="&lt;b&gt;Trello&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;Tasks &amp;amp; productivity data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#111827;fontSize=15;align=center;verticalAlign=middle;spacing=8;" parent="1" vertex="1">
+                    <mxGeometry x="225" y="127" width="250" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="wanikani" value="&lt;b&gt;WaniKani&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;Japanese study data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#111827;fontSize=15;align=center;verticalAlign=middle;spacing=8;" parent="1" vertex="1">
+                    <mxGeometry x="525" y="127" width="250" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="bunpro" value="&lt;b&gt;Bunpro&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;Grammar &amp;amp; study data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#111827;fontSize=15;align=center;verticalAlign=middle;spacing=8;" parent="1" vertex="1">
+                    <mxGeometry x="825" y="127" width="250" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gsheets" value="&lt;b&gt;Google Sheets&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;Additional structured data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#111827;fontSize=15;align=center;verticalAlign=middle;spacing=8;" parent="1" vertex="1">
+                    <mxGeometry x="1125" y="127" width="250" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="collector" value="&lt;b&gt;C# / .NET Data Collection &amp;amp; Automation Services&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Scheduled execution&lt;br&gt;• API requests&lt;br&gt;• Data processing &amp;amp; normalization" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2F8;strokeColor=#5B8DB8;strokeWidth=2;fontColor=#111827;fontSize=15;align=left;verticalAlign=middle;spacingLeft=24;spacingRight=18;spacingTop=10;" parent="1" vertex="1">
+                    <mxGeometry x="555" y="337" width="500" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="sql" value="&lt;b&gt;SQL Server&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Centralized storage&lt;br&gt;• Historical data&lt;br&gt;• Structured tables &amp;amp; relationships" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EEF7EE;strokeColor=#6F9E72;strokeWidth=2;fontColor=#111827;fontSize=15;align=left;verticalAlign=middle;spacingLeft=24;spacingRight=18;spacingTop=10;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="597" width="410" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="grafana" value="&lt;b&gt;Grafana&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Custom T-SQL queries&lt;br&gt;• Dashboards &amp;amp; trends&lt;br&gt;• Progress visualization" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF7E8;strokeColor=#C69A4B;strokeWidth=2;fontColor=#111827;fontSize=15;align=left;verticalAlign=middle;spacingLeft=24;spacingRight=18;spacingTop=10;" parent="1" vertex="1">
+                    <mxGeometry x="600" y="842" width="410" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="dashboards" value="&lt;b&gt;Personal Analytics Dashboards&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;Productivity, learning progress, and historical trends&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3F0FF;strokeColor=#8A76B8;strokeWidth=2;fontColor=#111827;fontSize=16;align=center;verticalAlign=middle;spacing=10;" parent="1" vertex="1">
+                    <mxGeometry x="555" y="1077" width="500" height="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#64748B;" parent="1" source="trello" target="collector" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="350" y="257"/>
+                            <mxPoint x="805" y="257"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#64748B;" parent="1" source="wanikani" target="collector" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="650" y="257"/>
+                            <mxPoint x="805" y="257"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#64748B;" parent="1" source="bunpro" target="collector" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="950" y="257"/>
+                            <mxPoint x="805" y="257"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#64748B;" parent="1" source="gsheets" target="collector" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1250" y="257"/>
+                            <mxPoint x="805" y="257"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="2" value="Text" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="e4">
+                    <mxGeometry x="0.8611" y="-7" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="3" value="&lt;span style=&quot;color: rgb(100, 116, 139); font-size: 13px; background-color: rgb(251, 251, 251);&quot;&gt;REST APIs / Data Sources&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="e4">
+                    <mxGeometry x="0.8611" y="-4" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" value="Processed data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=13;fontColor=#475569;labelBackgroundColor=#FFFFFF;" parent="1" source="collector" target="sql" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="T-SQL queries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=13;fontColor=#475569;labelBackgroundColor=#FFFFFF;" parent="1" source="sql" target="grafana" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="Interactive visualizations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#475569;fontSize=13;fontColor=#475569;labelBackgroundColor=#FFFFFF;" parent="1" source="grafana" target="dashboards" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -202,6 +202,27 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* Project diagrams */
+
+.project-diagram {
+    margin: 32px 0;
+    text-align: center;
+}
+
+.project-diagram img {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.project-diagram figcaption {
+    margin-top: 12px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
 /* Responsive styles */
 
 @media (max-width: 700px) {

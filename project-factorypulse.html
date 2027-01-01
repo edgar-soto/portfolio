@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FactoryPulse case study: a .NET industrial equipment monitoring prototype with historical CSV ingestion, PostgreSQL, Blazor, and verified system tests.">
+    <title>FactoryPulse | Edgar Soto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="location">Projects</a>
+        <a href="learning.html">Learning</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="fp-case-study">
+        <p class="fp-back"><a href="projects.html">← Back to Projects</a></p>
+        <header>
+            <h1>FactoryPulse</h1>
+            <p class="hero-subtitle">Industrial Equipment Monitoring</p>
+            <p class="fp-meta">Master's capstone project · v0.3.0 pre-release · January 2027</p>
+            <p>
+                FactoryPulse demonstrates a complete historical-data monitoring workflow
+                using public industrial measurements rather than connecting to physical
+                equipment. I developed and evaluated the prototype to explore how industrial
+                data can be converted into reliable, usable software interfaces.
+            </p>
+            <div class="hero-links fp-links">
+                <a href="https://github.com/edgar-soto/FactoryPulse">View GitHub Repository</a>
+                <a href="https://github.com/edgar-soto/FactoryPulse/releases/tag/v0.3.0">View v0.3.0 Release</a>
+            </div>
+        </header>
+
+        <section aria-label="Verified project results">
+            <dl class="fp-results">
+                <div><dt>Stored measurements</dt><dd>30,000</dd></div>
+                <div><dt>Automated tests</dt><dd>64/64</dd></div>
+                <div><dt>HTTP retrieval cases</dt><dd>17/17</dd></div>
+                <div><dt>System test cases</dt><dd>12/12</dd></div>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Problem and Project Scope</h2>
+            <p>
+                Industrial monitoring combines data acquisition, reliable persistence, and
+                clear presentation. Access to real equipment can make developing and testing
+                the software layers difficult. I used a public historical dataset to create
+                a self-contained prototype that focuses on those layers: input validation,
+                data consistency, retrieval, and visualization.
+            </p>
+            <p>
+                The application supports oil temperature, motor current, and pneumatic panel
+                pressure from one historical compressor dataset. It does not acquire live
+                signals or control equipment.
+            </p>
+        </section>
+
+        <section>
+            <h2>System Architecture</h2>
+            <ol class="fp-flow" aria-label="FactoryPulse data flow from CSV to database">
+                <li>
+                    <strong>MetroPT-3 CSV</strong>
+                    <span>Historical sensor data</span>
+                </li>
+                <li>
+                    <strong>Blazor Web App</strong>
+                    <span>Upload, filters, trends, and results</span>
+                </li>
+                <li>
+                    <strong>ASP.NET Core API</strong>
+                    <span>Validation, normalization, retrieval, and threshold rules</span>
+                </li>
+                <li>
+                    <strong>PostgreSQL</strong>
+                    <span>Measurements and import provenance</span>
+                </li>
+            </ol>
+            <p class="fp-caption">
+                Uploads and queries travel from the web application to the API; results
+                return through the API to the web interface. Only the API connects to the database.
+            </p>
+            <p>
+                Separating presentation from persistence keeps validation and condition
+                evaluation authoritative on the backend. EF Core and Npgsql provide database
+                access, while the Blazor application communicates through HTTP.
+            </p>
+        </section>
+
+        <section>
+            <h2>Historical Monitoring</h2>
+            <p>
+                The dashboard supports metric selection, optional historical time filters,
+                bounded API pages, statistics, trends, and individual measurements. An
+                oil-temperature rule highlights readings above a configurable demonstration
+                limit without labeling them as verified equipment faults.
+            </p>
+            <figure class="project-screenshot fp-dashboard">
+                <a href="assets/images/factorypulse-dashboard.webp" aria-label="Open full-size FactoryPulse dashboard screenshot">
+                    <img src="assets/images/factorypulse-dashboard.webp"
+                         alt="FactoryPulse dashboard filtered to February 1, 2020, 09:00–10:00, displaying 364 oil temperature readings, a maximum of 60.375 degrees Celsius, and four readings above the 60 degree demonstration threshold."
+                         width="1493" height="2048" loading="lazy">
+                </a>
+                <figcaption>
+                    Actual historical oil-temperature visualization: 364 readings and four
+                    demonstration threshold exceedances in the selected one-hour interval.
+                    <a href="assets/images/factorypulse-dashboard.webp">View full-size screenshot</a>.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Implementation Highlights</h2>
+            <ul>
+                <li><strong>CSV ingestion:</strong> validated the original schema, mapped selected metrics to a normalized structure, and preserved source timestamps without assuming a timezone.</li>
+                <li><strong>Data integrity:</strong> skipped identical duplicates, retained original values when incoming readings conflicted, and recorded import outcomes and provenance.</li>
+                <li><strong>REST API:</strong> provided filtering, chronological ordering, bounded pagination, and explicit feedback for invalid requests.</li>
+                <li><strong>Threshold evaluation:</strong> applied a configurable oil-temperature rule in the API, with no rule configured for the other two metric types.</li>
+                <li><strong>Delivery workflow:</strong> used Git branches, pull requests, continuous integration, version tags, and documented publication procedures.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Testing and Evaluation</h2>
+            <p>
+                Importing 10,000 original source records produced 30,000 normalized measurements.
+                Reimport and conflict tests confirmed that existing measurement counts and values
+                were preserved. Automated, HTTP, browser, and SQL checks exercised the integrated
+                local workflow; an intentional API interruption also demonstrated manual recovery.
+            </p>
+            <table class="fp-table">
+                <caption>Local API performance, December 30, 2026</caption>
+                <thead>
+                    <tr><th scope="col">Readings per request</th><th scope="col">Median (ms)</th><th scope="col">p95 (ms)</th><th scope="col">Under 2 s</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">100</th><td>4.81</td><td>6.28</td><td>20/20</td></tr>
+                    <tr><th scope="row">1,000</th><td>12.54</td><td>16.56</td><td>20/20</td></tr>
+                </tbody>
+            </table>
+            <p>
+                All 40 timed sequential requests met the local two-second target. These
+                measurements do not represent multi-user load, browser rendering time,
+                ingestion throughput, or production service guarantees.
+            </p>
+            <p>
+                Before tagging v0.3.0, I built the Release configuration, reran all 64
+                automated tests, published the API and web application, and verified
+                execution from the resulting artifacts on Ubuntu. The published API also
+                passed all 17 HTTP retrieval scenarios and threshold assertions.
+            </p>
+        </section>
+
+        <section>
+            <h2>Skills and Lessons Learned</h2>
+            <p><strong>Technologies:</strong> C#, .NET 10, ASP.NET Core, Blazor, PostgreSQL,
+                EF Core, Npgsql, xUnit, Python, Git, and GitHub Actions.</p>
+            <ul>
+                <li>Translate industrial monitoring requirements into a scoped software design.</li>
+                <li>Keep data validation and interpretation separate from user-interface concerns.</li>
+                <li>Combine automated tests with integration evidence and database checks.</li>
+                <li>Present experimental findings with their assumptions and limitations.</li>
+                <li>Track changes through CI, releases, and a planned maintenance process.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Limitations and Future Work</h2>
+            <p>
+                FactoryPulse is a local proof of concept, not an operational industrial
+                monitoring or fault-diagnosis product. It uses only historical public data.
+                Authentication, role-based access, restricted runtime database permissions,
+                concurrency testing, and secure external deployment remain future work.
+            </p>
+            <p>
+                Future extensions could include additional equipment and sources, live
+                industrial connectivity, more configurable monitoring rules, containerization,
+                and broader evaluation.
+            </p>
+        </section>
+
+        <section>
+            <h2>Project Artifacts and Dataset Attribution</h2>
+            <ul>
+                <li><a href="https://github.com/edgar-soto/FactoryPulse">Repository and setup documentation</a></li>
+                <li><a href="https://github.com/edgar-soto/FactoryPulse/releases/tag/v0.3.0">Versioned prototype release and verification summary</a></li>
+                <li><a href="https://doi.org/10.24432/C5VW3R">MetroPT-3 dataset</a> — Davari, Veloso, Ribeiro, and Gama; UCI Machine Learning Repository; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+            </ul>
+            <p>
+                This public case study contains selected project descriptions and a screenshot
+                of public historical data. Private academic submissions, credentials, raw
+                datasets, and the local running application are not hosted here.
+            </p>
+        </section>
+
+        <p><a href="projects.html">← Back to Projects</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2027 Edgar Soto</p>
+        <p>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="learning.html">Learning</a>
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+</body>
+</html>
